@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#160b2b">
+<title>MAGIC AI VIDEO GENERATOR</title>
+<style>
+:root{color-scheme:dark;--bg:#10091d;--panel:#1d1230;--purple:#9b5cff;--pink:#e35cff;--muted:#c8badb}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#352052,var(--bg) 58%);font-family:system-ui,Arial,sans-serif;color:#fff;padding:22px}
+main{max-width:720px;margin:0 auto}.brand{text-align:center;margin:20px 0 28px}.brand h1{font-size:clamp(27px,7vw,42px);margin:0;color:#d9b8ff;letter-spacing:1px}.brand p{color:var(--muted);margin:8px 0}
+.panel{background:#1d1230eF;border:1px solid #68438d;border-radius:20px;padding:20px;box-shadow:0 16px 50px #0006}
+label{display:block;font-weight:650;margin:17px 0 8px}textarea,select{width:100%;border:1px solid #684b83;border-radius:12px;background:#10091d;color:white;padding:13px;font:inherit}textarea{min-height:145px;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+button{width:100%;margin-top:22px;border:0;border-radius:14px;padding:16px;background:linear-gradient(100deg,var(--purple),var(--pink));color:white;font-size:17px;font-weight:800}
+.note{color:var(--muted);font-size:13px;line-height:1.5;margin-top:16px}.status{margin-top:14px;padding:12px;border-radius:10px;background:#10091d;color:#f1ddff;font-size:14px;line-height:1.5}
+.watermark{position:fixed;right:12px;bottom:10px;color:#fff9;font-size:11px;letter-spacing:1px;pointer-events:none}
+@media(max-width:480px){body{padding:14px}.panel{padding:16px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header class="brand"><h1>MAGIC AI</h1><p>VIDEO GENERATOR</p></header>
+<section class="panel">
+<label for="idea">Descrivi il video che vuoi creare</label>
+<textarea id="idea" placeholder="Esempio: una ragazza cammina in una città futuristica e racconta la sua storia..."></textarea>
+<div class="grid">
+<div><label for="duration">Durata</label><select id="duration"><option>1 minuto</option><option selected>2 minuti</option><option>3 minuti</option><option>5 minuti</option></select></div>
+<div><label for="format">Formato</label><select id="format"><option>Verticale 9:16</option><option>Orizzontale 16:9</option><option>Quadrato 1:1</option></select></div>
+<div><label for="language">Lingua dei dialoghi</label><select id="language"><option>Italiano</option><option>English</option><option>Español</option></select></div>
+<div><label for="voices">Voci</label><select id="voices"><option>Voci diverse per personaggio</option><option>Una sola voce</option></select></div>
+</div>
+<button id="generate">GENERA VIDEO</button>
+<div class="status" id="status">Interfaccia pronta. Il motore di generazione video AI deve ancora essere collegato: questo pulsante non crea ancora un video.</div>
+<p class="note">I video finali dovranno includere la filigrana CRAZY AI STUDIO e potranno essere esportati in MP4 quando sarà collegato il motore AI.</p>
+</section>
+</main>
+<div class="watermark">CRAZY AI STUDIO</div>
+<script>
+document.getElementById('generate').addEventListener('click',()=>{
+ const idea=document.getElementById('idea').value.trim();
+ const status=document.getElementById('status');
+ status.textContent=idea
+ ? 'Descrizione ricevuta. Per generare il video vero serve collegare il motore AI e il server di elaborazione. Questa versione è solo l’interfaccia.'
+ : 'Scrivi prima una descrizione del video.';
+});
+</script>
+</body>
+</html>
